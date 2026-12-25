@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubtitleStudio — Hindi/Hinglish Subtitle Editor</title>
+<meta name="description" content="Free open-source subtitle editor for Hindi, Hinglish and English short videos. SRT/VTT import-export, Hinglish helper, reading-speed checker.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <img src="assets/logo.svg" alt="" width="44" height="44">
+  <div>
+    <h1>SubtitleStudio</h1>
+    <p>Hindi / Hinglish / English subtitle editor — free &amp; open source, sab kuch aapke browser me, koi upload nahi.</p>
+  </div>
+</header>
+
+<main>
+<section class="panel">
+  <h2>1. Import / लाओ</h2>
+  <div class="row">
+    <label class="btn">SRT/VTT file chuno <input type="file" id="file" accept=".srt,.vtt,text/plain" hidden></label>
+    <button id="sample">Sample Hindi subtitles</button>
+    <button id="addCue">+ Naya cue</button>
+  </div>
+  <textarea id="paste" rows="4" placeholder="…ya SRT/VTT text yahan paste karo"></textarea>
+  <button id="loadPaste">Paste kiya hua load karo</button>
+  <p id="status" role="status"></p>
+</section>
+
+<section class="panel">
+  <h2>2. Edit / बदलो</h2>
+  <div class="row">
+    <label>Saare timings shift (ms) <input type="number" id="shiftMs" value="500" step="100"></label>
+    <button id="shiftBack">− Peeche</button>
+    <button id="shiftFwd">+ Aage</button>
+  </div>
+  <div class="row">
+    <input id="find" placeholder="Find / ढूँढो">
+    <input id="replace" placeholder="Replace / बदलो">
+    <button id="doReplace">Find &amp; Replace</button>
+  </div>
+  <div id="issues"></div>
+  <div id="cues"></div>
+</section>
+
+<section class="panel">
+  <h2>3. Hinglish helper</h2>
+  <p>Devanagari cue ko Roman (Hinglish) me badalne ke sujhaav. Dictionary aap khud badha sakte ho — spelling aapki marzi.</p>
+  <div class="row">
+    <input id="dictWord" placeholder="हिंदी शब्द">
+    <input id="dictRoman" placeholder="Roman spelling">
+    <button id="dictAdd">Dictionary me jodo</button>
+  </div>
+  <p class="hint">Har cue ke neeche “Hinglish sujhaav” button hai.</p>
+</section>
+
+<section class="panel">
+  <h2>4. Style preview / कैसा दिखेगा</h2>
+  <div class="row">
+    <label>Preset
+      <select id="preset">
+        <option value="bold">Bold Reel (bada, neeche)</option>
+        <option value="clean">Clean (halka box)</option>
+        <option value="karaoke">Karaoke highlight</option>
+        <option value="top">Top banner</option>
+      </select>
+    </label>
+    <label>Font size <input type="range" id="fontSize" min="14" max="40" value="24"></label>
+    <button id="playPreview">▶ Preview chalao</button>
+  </div>
+  <div id="phone"><div id="previewText">Preview yahan dikhega</div></div>
+</section>
+
+<section class="panel">
+  <h2>5. Export / निकालो</h2>
+  <div class="row">
+    <button id="expSrt">SRT download</button>
+    <button id="expVtt">VTT download</button>
+    <button id="expTxt">Transcript (.txt)</button>
+    <button id="clearAll" class="danger">Sab saaf karo</button>
+  </div>
+  <p class="hint">Kaam browser me auto-save hota hai (localStorage). Koi data server par nahi jata.</p>
+</section>
+</main>
+
+<footer>SubtitleStudio v0.1.0 · MIT License · Made by Bhavishya Rajput · <a href="https://github.com/bhavishyarajputt83-web/subtitlestudio">GitHub</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
